@@ -1,0 +1,45 @@
+Jonz PatchHost 0.3.0 | Windows x64 | VST3 Instrument Host
+
+INSTALL
+1. Close Maschine and any other open DAW or audio host.
+2. Run Jonz-PatchHost-0.3.0-Setup.exe and approve installation to:
+   C:\Program Files\Common Files\VST3\Jonz PatchHost.vst3
+   Note: The installer is not digitally signed, so Windows SmartScreen may ask
+   you to click "More info" -> "Run anyway". Any previous supported version is
+   automatically backed up to C:\Program Files\Common Files\Jonz PatchHost Backups.
+3. Open your DAW and rescan VST3 plug-ins.
+
+QUICK START (EXAMPLE IN MASCHINE 3)
+Load Jonz > Jonz PatchHost as an instrument on an empty Sound (keyboard mode).
+1. Choose an instrument (for example, Surge XT) in Slot 2 and play a note to confirm audio.
+2. Choose a MIDI FX plug-in (for example, Chordjam) in Slot 1. Open its editor and
+   check its MIDI output settings if needed. Play a note: green shows incoming MIDI,
+   amber shows processed MIDI going to Slot 2.
+3. Use "Bypass MIDI FX" to compare with dry notes, and "All Notes Off" if a note sticks.
+4. Processed MIDI Capture:
+   - Click Record, play your part, and click Stop.
+   - Click Preview to audition the captured take through Slot 2.
+   - Click Save MIDI to export a 960 PPQ .mid file, or drag the captured MIDI directly
+     onto a track or separate Sound in your DAW (for example, a separate Surge XT Sound).
+   - Click Clear to discard the take.
+5. Optional AI control:
+   - PatchHost works completely manually without AI.
+   - Turn on the AI toggle inside the open PatchHost editor only when you want a local
+     MCP tool (see patch_tools.py) to inspect or control that specific editor instance.
+     No network listener is opened.
+
+NOTES & COMPATIBILITY
+- Windows 10/11 x64 VST3 host required.
+- Maschine 3 already has built-in MIDI routing; PatchHost offers a simpler single-Sound
+  workflow that is also useful in compatible VST3 hosts with limited MIDI routing.
+- Only plug-ins that report MIDI output are accepted in Slot 1; Slot 1 audio is discarded.
+- Hosted plug-ins run in-process and can crash the host if unstable. Use trusted plug-ins
+  and test in a scratch project first. Third-party plug-ins are not included.
+- Independent project. Native Instruments does not sponsor or endorse Jonz PatchHost.
+
+UNINSTALL
+Close all audio hosts and delete:
+C:\Program Files\Common Files\VST3\Jonz PatchHost.vst3
+
+LICENSE
+Free and open source under GNU GPL v3.0 (see LICENSE and THIRD_PARTY.md).
